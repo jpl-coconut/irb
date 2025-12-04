@@ -38,6 +38,8 @@ module TestIRB
       out = run_ruby_file do
         type "irb"
         type "fg 0"
+        # deferred_wait introduces a slight delay before irb#1 reports as stopped
+        type "sleep(0.1)"
         type "jobs"
         type "kill 1"
         type "exit"
